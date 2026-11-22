@@ -1,16 +1,5 @@
 USE car_inspection_directory;
 
--- Center names and locations are based on SASO's official locations page:
--- https://saso.gov.sa/ar/eservices/CarsSafetySites/Pages/Locations.aspx
-
--- These are illustrative photos, not photos of the individual branches.
--- center-northeast.jpg: https://www.pexels.com/photo/a-man-repairing-a-car-11139242/
--- center-south.jpg: https://www.pexels.com/photo/two-workers-conduct-vehicle-inspection-in-garage-31101763/
--- center-north.jpg: https://www.pexels.com/photo/serious-mechanic-checking-car-wheels-on-lift-in-modern-car-service-garage-3807799/
--- center-central.jpg: https://www.pexels.com/photo/car-on-lift-at-auto-the-repair-shop-8985667/
--- center-east.jpg: https://www.pexels.com/photo/white-car-in-a-garage-for-check-up-8986138/
--- center-west.jpg: https://www.pexels.com/photo/mechanic-fixing-a-car-in-a-garage-8985604/
-
 INSERT INTO categories (name, description)
 SELECT
   'Periodic Vehicle Inspection',
@@ -84,4 +73,4 @@ VALUES
     'Riyadh',
     'Namar Capital Industrial, Riyadh',
     NULL
-  );
+);
