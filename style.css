@@ -331,7 +331,18 @@ body.home-page {
     background-attachment: fixed;
 }
 
-body.home-page .site-header,
+body.home-page .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    background: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
 body.home-page footer {
     background: rgba(8, 13, 23, 0.82);
     backdrop-filter: blur(8px);
