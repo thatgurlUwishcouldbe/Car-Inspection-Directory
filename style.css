@@ -320,11 +320,34 @@ footer {
 }
 
 /* Background image source: add the photographer and source URL here. */
-body.home-page .hero {
+body.home-page {
+    background-color: var(--background);
     background-image:
-        linear-gradient(rgba(8, 13, 23, 0.45), rgba(8, 13, 23, 0.78)),
+        linear-gradient(rgba(8, 13, 23, 0.55), rgba(8, 13, 23, 0.78)),
         url("./background.jpg");
     background-size: cover;
-    background-position: center;
+    background-position: center top;
     background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body.home-page .site-header,
+body.home-page footer {
+    background: rgba(8, 13, 23, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+body.home-page .hero {
+    width: 86%;
+    min-height: 480px;
+    margin: 0 auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+@media (max-width: 650px) {
+    body.home-page {
+        background-attachment: scroll;
+    }
 }
