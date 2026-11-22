@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse periodic vehicle inspection centers in Riyadh and read visitor reviews.">
+    <title>Riyadh Inspection Directory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+    <header class="site-header">
+        <a class="brand" href="index.html">Riyadh Inspection Directory</a>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="admin-login.php">Admin Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">PERIODIC VEHICLE INSPECTION</p>
+
+            <h1>Find a Vehicle Inspection Center in Riyadh</h1>
+
+            <p>
+                Browse periodic inspection centers across Riyadh, compare ratings,
+                and read visitor reviews.
+            </p>
+
+            <a class="button" href="#centers">Browse Centers</a>
+
+        </section>
+
+        <section class="directory" id="centers">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RIYADH DIRECTORY</p>
+                    <h2>Inspection Centers in Riyadh</h2>
+                </div>
+
+                <span id="result-count" aria-live="polite">Loading centers...</span>
+            </div>
+
+            <form id="search-form">
+                <label class="visually-hidden" for="search-input">
+
+                </label>
+
+                <input id="search-input" type="search" placeholder="Search by center name or district">
+
+                <button class="button" type="submit">Search</button>
+            </form>
+
+            <div id="center-list" class="center-list" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>IT1390 University Project — Riyadh Inspection Directory</p>
+    </footer>
+
+    <script>
+        const centerList = document.querySelector('#center-list');
+        const resultCount = document.querySelector('#result-count');
+        const searchForm = document.querySelector('#search-form');
+        const searchInput = document.querySelector('#search-input');
+
+        let allCenters = [];
+
+        function displayCenters(centers) {
+            centerList.replaceChildren();
+            resultCount.textContent = `${centers.length} centers found`;
+
+            if (centers.length === 0) {
+                centerList.textContent = 'No centers match your search.';
+                return;
+            }
+
+            centers.forEach((center) => {
+                const card = document.createElement('article');
+                card.className = 'center-card';
+
+                const name = document.createElement('h3');
+                name.textContent = center.name;
+
+                const location = document.createElement('p');
+                location.textContent = [center.city, center.address]
+                    .filter(Boolean)
+                    .join(' · ');
+
+                const description = document.createElement('p');
+                description.textContent = center.description;
+
+                const rating = document.createElement('p');
+                rating.className = 'rating';
+                rating.textContent =
+                    `★ ${Number(center.overall_rating).toFixed(1)} ` +
+                    `(${center.review_count} reviews)`;
+
+                const detailsLink = document.createElement('a');
+                detailsLink.href = `item.php?id=${encodeURIComponent(center.id)}`;
+                detailsLink.textContent = 'View details';
+
+                card.append(name, location, description, rating, detailsLink);
+                centerList.append(card);
+            });
+        }
+
+        async function loadCenters() {
+            resultCount.textContent = 'Loading centers...';
+
+            try {
+                const response = await fetch('items.php');
+
+                if (!response.ok) {
+                    throw new Error('Could not load centers.');
+                }
+
+                allCenters = await response.json();
+                displayCenters(allCenters);
+            } catch (error) {
+                resultCount.textContent = 'Centers are unavailable';
+                centerList.textContent =
+                    'Please make sure the website is running through XAMPP and the database is connected.';
+            }
+        }
+
+        searchForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const searchTerm = searchInput.value.trim().toLowerCase();
+
+            const matchingCenters = allCenters.filter((center) => {
+                const searchableText = [
+                    center.name,
+                    center.city,
+                    center.address
+                ].join(' ').toLowerCase();
+
+                return searchableText.includes(searchTerm);
+            });
+
+            displayCenters(matchingCenters);
+        });
+
+        loadCenters();
+    </script>
+</body>
+
+</html>
