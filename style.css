@@ -378,3 +378,105 @@ body.home-page .hero {
     margin-bottom: 16px;
     object-fit: cover;
 }
+
+.details-page main {
+    width: min(100% - 2rem, 1100px);
+    margin: 2.5rem auto;
+}
+
+.details-page .panel {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.details-page .panel h1,
+.details-page .panel h2,
+.details-page .panel h3 {
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.details-page .panel p,
+.details-page .panel label {
+    color: var(--muted);
+}
+
+.details-page .panel .eyebrow {
+    color: var(--blue-light);
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.details-page .panel .rating {
+    color: #f4c95d;
+}
+
+.details-page .center-photo {
+    width: 100%;
+    max-height: 360px;
+    margin: 1rem 0;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    object-fit: cover;
+}
+
+.details-page .center-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.8rem 1.5rem;
+}
+
+.details-page .review {
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.details-page .review-form {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.details-page .review-form input,
+.details-page .review-form select,
+.details-page .review-form textarea {
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+}
+
+.details-page .review-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.details-page .form-errors {
+    color: #ff8b8b;
+}
+
+.details-page .back-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: var(--blue-light);
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.details-page .back-link:hover {
+    color: var(--text);
+}
+
+body.details-page .site-header {
+    border-bottom: none;
+}
