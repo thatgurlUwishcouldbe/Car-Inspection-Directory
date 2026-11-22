@@ -84,6 +84,14 @@
                 const card = document.createElement('article');
                 card.className = 'center-card';
 
+                if (center.logo) {
+                    const image = document.createElement('img');
+                    image.className = 'center-card-image';
+                    image.src = center.logo;
+                    image.alt = `Photo of ${center.name}`;
+                    card.append(image);
+                }
+
                 const name = document.createElement('h3');
                 name.textContent = center.name;
 
@@ -102,7 +110,7 @@
                     `(${center.review_count} reviews)`;
 
                 const detailsLink = document.createElement('a');
-                detailsLink.href = `item.php?id=${encodeURIComponent(center.id)}`;
+                detailsLink.href = `center_details.php?id=${encodeURIComponent(center.id)}`;
                 detailsLink.textContent = 'View details';
 
                 card.append(name, location, description, rating, detailsLink);
