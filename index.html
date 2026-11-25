@@ -53,16 +53,7 @@
                 <button class="button" type="submit">Search</button>
             </form>
 
-            <!--
-        These are illustrative Pexels images, not actual photos of each branch.
-        Sources:
-        https://www.pexels.com/photo/a-man-repairing-a-car-11139242/
-        https://www.pexels.com/photo/two-workers-conduct-vehicle-inspection-in-garage-31101763/
-        https://www.pexels.com/photo/serious-mechanic-checking-car-wheels-on-lift-in-modern-car-service-garage-3807799/
-        https://www.pexels.com/photo/car-on-lift-at-auto-the-repair-shop-8985667/
-        https://www.pexels.com/photo/white-car-in-a-garage-for-check-up-8986138/
-        https://www.pexels.com/photo/mechanic-fixing-a-car-in-a-garage-8985604/
-      -->
+            <!-- Center branch photos are actual photos saved in images/ from their Google Maps listings. -->
             <div id="center-list" class="center-list" aria-live="polite"></div>
         </section>
     </main>
@@ -100,6 +91,7 @@
                     photo.loading = 'lazy';
                     card.append(photo);
                 }
+
                 const name = document.createElement('h3');
                 name.textContent = center.name;
 
@@ -109,16 +101,25 @@
                     .join(' · ');
 
                 const description = document.createElement('p');
-                description.textContent = center.description;
+                description.textContent = center.description || '';
 
                 const rating = document.createElement('p');
                 rating.className = 'rating';
-                rating.textContent =
-                    `★ ${Number(center.overall_rating).toFixed(1)} ` +
-                    `(${center.review_count} reviews)`;
+
+                const ratingValue = Number(center.overall_rating);
+                const reviewCount = Number.parseInt(center.review_count, 10) || 0;
+
+                if (reviewCount > 0 && Number.isFinite(ratingValue)) {
+                    const reviewWord = reviewCount === 1 ? 'review' : 'reviews';
+                    rating.textContent =
+                        `★ ${ratingValue.toFixed(1)} (${reviewCount} ${reviewWord})`;
+                } else {
+                    rating.textContent = 'No ratings yet (0 reviews)';
+                }
 
                 const detailsLink = document.createElement('a');
-                detailsLink.href = `center_details.php?id=${encodeURIComponent(center.id)}`;
+                detailsLink.href =
+                    `center_details.php?id=${encodeURIComponent(center.id)}`;
                 detailsLink.textContent = 'View details';
 
                 card.append(name, location, description, rating, detailsLink);
@@ -136,7 +137,13 @@
                     throw new Error('Could not load centers.');
                 }
 
-                allCenters = await response.json();
+                const centers = await response.json();
+
+                if (!Array.isArray(centers)) {
+                    throw new Error('The centers response is not a list.');
+                }
+
+                allCenters = centers;
                 displayCenters(allCenters);
             } catch (error) {
                 resultCount.textContent = 'Centers are unavailable';
@@ -155,7 +162,10 @@
                     center.name,
                     center.city,
                     center.address
-                ].join(' ').toLowerCase();
+                ]
+                    .filter(Boolean)
+                    .join(' ')
+                    .toLowerCase();
 
                 return searchableText.includes(searchTerm);
             });

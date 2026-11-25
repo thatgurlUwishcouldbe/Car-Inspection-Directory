@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS categories (
 
 CREATE TABLE IF NOT EXISTS items (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(150) NOT NULL,
+  name VARCHAR(150) NOT NULL UNIQUE,
   logo VARCHAR(255),
   description TEXT NOT NULL,
   category_id INT,
@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS reviews (
   body TEXT NOT NULL,
   rating TINYINT UNSIGNED NOT NULL,
   INDEX idx_reviews_item (item_id),
+  CONSTRAINT chk_reviews_rating CHECK (rating BETWEEN 1 AND 5),
   FOREIGN KEY (item_id) REFERENCES items(id)
     ON DELETE CASCADE
 ) ENGINE=InnoDB;

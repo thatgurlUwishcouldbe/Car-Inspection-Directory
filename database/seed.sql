@@ -19,58 +19,85 @@ SET @inspection_category_id = (
 
 INSERT INTO items
   (name, logo, description, category_id, city, address, phone)
-VALUES
-  (
-    '001 - Riyadh - Northeast',
-    'images/center-northeast.jpg',
-    'Periodic vehicle inspection center in Al Munsiyah.',
-    @inspection_category_id,
-    'Riyadh',
-    'Al Munsiyah, Riyadh',
-    NULL
-  ),
-  (
+SELECT
+  center.name,
+  center.logo,
+  center.description,
+  @inspection_category_id,
+  'Riyadh',
+  center.address,
+  NULL
+FROM (
+  SELECT
+    '001 - Riyadh - Northeast' AS name,
+    'images/center-northeast.jpg' AS logo,
+    'Periodic vehicle inspection center in Al Munsiyah.' AS description,
+    'Al Munsiyah, Riyadh' AS address
+
+  UNION ALL
+
+  SELECT
     '002 - Riyadh - South',
     'images/center-south.jpg',
     'Periodic vehicle inspection center on Dirab Road, Okaz.',
-    @inspection_category_id,
-    'Riyadh',
-    'Dirab Road, Okaz, Riyadh',
-    NULL
-  ),
-  (
+    'Dirab Road, Okaz, Riyadh'
+
+  UNION ALL
+
+  SELECT
     'North Riyadh',
     'images/center-north.jpg',
     'Periodic vehicle inspection center in Al Qirawan.',
-    @inspection_category_id,
-    'Riyadh',
-    'Al Qirawan, Riyadh',
-    NULL
-  ),
-  (
+    'Al Qirawan, Riyadh'
+
+  UNION ALL
+
+  SELECT
     '099 - Central Riyadh',
     'images/center-central.jpg',
     'Periodic vehicle inspection center in central Riyadh.',
-    @inspection_category_id,
-    'Riyadh',
-    'Central Riyadh',
-    NULL
-  ),
-  (
+    'Central Riyadh'
+
+  UNION ALL
+
+  SELECT
     '069.1 - East Riyadh',
     'images/center-east.jpg',
     'Periodic vehicle inspection center in Al Saadah.',
-    @inspection_category_id,
-    'Riyadh',
-    'Al Saadah, Riyadh',
-    NULL
-  ),
-  (
+    'Al Saadah, Riyadh'
+
+  UNION ALL
+
+  SELECT
     '084.2 - West Riyadh',
     'images/center-west.jpg',
     'Periodic vehicle inspection center in Namar.',
-    @inspection_category_id,
-    'Riyadh',
-    'Namar Capital Industrial, Riyadh',
-    NULL
+    'Namar Capital Industrial, Riyadh'
+) AS center
+LEFT JOIN items AS existing
+  ON existing.name = center.name
+WHERE existing.id IS NULL;
+
+INSERT INTO reviews (item_id, name, body, rating)
+SELECT
+  items.id,
+  'Demo Reviewer',
+  'Sample review added for project demonstration.',
+  sample.rating
+FROM (
+  SELECT '001 - Riyadh - Northeast' AS item_name, 5 AS rating
+  UNION ALL SELECT '002 - Riyadh - South', 4
+  UNION ALL SELECT 'North Riyadh', 5
+  UNION ALL SELECT '099 - Central Riyadh', 4
+  UNION ALL SELECT '069.1 - East Riyadh', 5
+  UNION ALL SELECT '084.2 - West Riyadh', 4
+) AS sample
+JOIN items
+  ON items.name = sample.item_name
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM reviews
+  WHERE reviews.item_id = items.id
+    AND reviews.name = 'Demo Reviewer'
+    AND reviews.body = 'Sample review added for project demonstration.'
 );
