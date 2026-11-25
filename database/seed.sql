@@ -100,4 +100,15 @@ WHERE NOT EXISTS (
   WHERE reviews.item_id = items.id
     AND reviews.name = 'Demo Reviewer'
     AND reviews.body = 'Sample review added for project demonstration.'
-);
+)
+
+INSERT INTO admins (username, password, email)
+VALUES
+  ('Renad', '445003490', 'renad@example.com'),
+  ('Rafa',  '446013256', 'rafa@example.com'),
+  ('Reema', '446016988', 'reema@example.com'),
+  ('Sarah', '445000892', 'sarah@example.com'),
+  ('Jood',  '445004737', 'jood@example.com')
+ON DUPLICATE KEY UPDATE
+  password = VALUES(password),
+  email = VALUES(email);
