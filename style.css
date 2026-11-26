@@ -480,3 +480,121 @@ body.home-page .hero {
 body.details-page .site-header {
     border-bottom: none;
 }
+
+/* Admin Dashboard and Add Center Page */
+
+.admin-page {
+    width: 86%;
+    max-width: 1200px;
+    margin: 50px auto;
+}
+
+.admin-page h1,
+.admin-page h2 {
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.admin-page p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.admin-page .dashboard-stats,
+.admin-page .admin-form {
+    padding: 25px;
+    margin: 25px 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+}
+
+.admin-page .dashboard-stats p {
+    color: var(--blue-light);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.admin-page table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: var(--surface);
+}
+
+.admin-page th,
+.admin-page td {
+    padding: 14px;
+    border: 1px solid var(--line);
+    text-align: left;
+}
+
+.admin-page th {
+    background: var(--surface-raised);
+    color: var(--blue-light);
+}
+
+.admin-page td {
+    color: var(--text);
+}
+
+.admin-page td a {
+    margin-right: 10px;
+    color: var(--blue-light);
+    text-decoration: none;
+}
+
+.admin-page td a:hover {
+    color: white;
+}
+
+.admin-page .admin-form {
+    display: grid;
+    gap: 12px;
+}
+
+.admin-page label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.admin-page input,
+.admin-page textarea,
+.admin-page select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+}
+
+.admin-page textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.admin-page input:focus,
+.admin-page textarea:focus,
+.admin-page select:focus {
+    outline: none;
+    border-color: var(--blue-light);
+}
+
+.admin-page .button {
+    width: fit-content;
+}
+
+@media (max-width: 650px) {
+    .admin-page {
+        width: 92%;
+        overflow-x: auto;
+    }
+
+    .admin-page table {
+        min-width: 600px;
+    }
+}
