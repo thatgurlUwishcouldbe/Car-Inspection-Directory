@@ -100,7 +100,7 @@ WHERE NOT EXISTS (
   WHERE reviews.item_id = items.id
     AND reviews.name = 'Demo Reviewer'
     AND reviews.body = 'Sample review added for project demonstration.'
-)
+);
 
 INSERT INTO admins (username, password, email)
 VALUES
