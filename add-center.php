@@ -68,7 +68,7 @@ $categories = $pdo->query("SELECT * FROM categories")->fetchAll();
 
     <h1>Add New Inspection Center</h1>
 
-   <?php if ($message): ?>
+<?php if ($message): ?>
     <p class="error-message"><?= htmlspecialchars($message) ?></p>
 <?php endif; ?>
 
@@ -102,7 +102,11 @@ $categories = $pdo->query("SELECT * FROM categories")->fetchAll();
             <?php endforeach; ?>
         </select>
 
+<<<<<<< HEAD
       <button type="submit" class="button">Add Center</button>
+=======
+    <button type="submit" class="button">Add Center</button>
+>>>>>>> 993cc5b0f1de35bc96d58c59a5e69d2509ff5326
 
     </form>
 
