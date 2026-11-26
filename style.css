@@ -602,7 +602,7 @@ body.details-page .site-header {
     display: grid;
     gap: 14px;
     max-width: 650px;
-    margin: 25px 0;
+  margin: 25px auto;
     padding: 25px;
     background: var(--surface);
     border: 1px solid var(--line);

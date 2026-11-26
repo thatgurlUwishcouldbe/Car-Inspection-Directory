@@ -10,6 +10,9 @@ require 'config.php';
 
 $stmt = $pdo->query("SELECT COUNT(*) FROM items");
 $totalCenters = $stmt->fetchColumn();
+$centers = $pdo->query(
+    "SELECT name, city, address, phone FROM items ORDER BY id DESC"
+)->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -41,14 +44,33 @@ $totalCenters = $stmt->fetchColumn();
             <h2>Total Centers</h2>
             <p><?= htmlspecialchars((string)$totalCenters) ?></p>
         </div>
+        <section class="centers-section">
+    <h2>Inspection Centers</h2>
 
-        <section class="admin-welcome">
-            <h2>Manage Your Website</h2>
-            <p>
-                Use the navigation menu to add, edit,
-                or delete inspection centers.
-            </p>
-        </section>
+    <table>
+        <thead>
+            <tr>
+                <th>Center Name</th>
+                <th>City</th>
+                <th>Address</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <?php foreach ($centers as $center): ?>
+                <tr>
+                    <td><?= htmlspecialchars($center['name']) ?></td>
+                    <td><?= htmlspecialchars($center['city']) ?></td>
+                    <td><?= htmlspecialchars($center['address']) ?></td>
+                    <td><?= htmlspecialchars($center['phone'] ?? '') ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+</section>
+
+        
 
     </main>
 

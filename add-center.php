@@ -102,11 +102,11 @@ $categories = $pdo->query("SELECT * FROM categories")->fetchAll();
             <?php endforeach; ?>
         </select>
 
-<<<<<<< HEAD
+
       <button type="submit" class="button">Add Center</button>
-=======
-    <button type="submit" class="button">Add Center</button>
->>>>>>> 993cc5b0f1de35bc96d58c59a5e69d2509ff5326
+
+    
+
 
     </form>
 
