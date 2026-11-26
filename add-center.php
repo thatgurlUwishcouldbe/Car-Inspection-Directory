@@ -56,6 +56,15 @@ $categories = $pdo->query("SELECT * FROM categories")->fetchAll();
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="admin-page">
+    <nav class="admin-nav">
+    <a href="admin-panel.php">Dashboard</a>
+    <a href="add-center.php" class="active">Add Item</a>
+    <a href="edit-center.php">Edit Item</a>
+    <a href="delete-center.php">Delete Item</a>
+    <a href="admin-logout.php">Logout</a>
+</nav>
+
+<main class="admin-content">
 
     <h1>Add New Inspection Center</h1>
 
@@ -93,11 +102,11 @@ $categories = $pdo->query("SELECT * FROM categories")->fetchAll();
             <?php endforeach; ?>
         </select>
 
-       <button type="submit" class="button">Add Center</button>>
+      <button type="submit" class="button">Add Center</button>
 
     </form>
 
     <a href="admin-panel.php" class="button">Back to Dashboard</a>
-
+</main>
 </body>
 </html>
