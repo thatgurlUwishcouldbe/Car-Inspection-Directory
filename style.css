@@ -743,3 +743,7 @@ body.admin-page {
     background: transparent;
     color: var(--blue-light);
 }
+.admin-page .site-header {
+    background: transparent !important;
+    box-shadow: none;
+}
