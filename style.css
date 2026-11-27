@@ -746,11 +746,11 @@ body.admin-page {
     background: transparent;
     color: var(--blue-light);
 }
-<<<<<<< HEAD
+
 .admin-page .site-header {
     background: transparent !important;
     box-shadow: none;
-=======
+}
 
 html {
     background-color: var(--background);
@@ -765,5 +765,4 @@ body.admin-page {
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
->>>>>>> f2065110950baaca2f678b2bf149e450e9ea6fd4
 }
