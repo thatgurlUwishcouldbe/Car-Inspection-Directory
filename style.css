@@ -695,5 +695,5 @@ body.details-page .site-header {
 .admin-page {
     background:
         linear-gradient(rgba(8, 13, 23, 0.75), rgba(8, 13, 23, 0.85)),
-        url("background.jpg") center / cover fixed no-repeat;
+        url("background.jpg") center / cover scroll no-repeat;
 }
