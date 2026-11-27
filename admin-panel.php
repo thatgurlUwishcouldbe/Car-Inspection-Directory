@@ -55,7 +55,7 @@ $centers = $pdo->query(
         <thead>
             <tr>
                 <th>Center Name</th>
-                <th>City</th>
+              
                 <th>Address</th>
                 <th>Phone</th>
             </tr>
@@ -65,7 +65,6 @@ $centers = $pdo->query(
             <?php foreach ($centers as $center): ?>
                 <tr>
                     <td><?= htmlspecialchars($center['name']) ?></td>
-                    <td><?= htmlspecialchars($center['city']) ?></td>
                     <td><?= htmlspecialchars($center['address']) ?></td>
                     <td><?= htmlspecialchars($center['phone'] ?? '') ?></td>
                 </tr>
