@@ -26,13 +26,17 @@ $centers = $pdo->query(
 
 <body class="admin-page">
 
-    <nav class="admin-nav">
-        <a href="admin-panel.php" class="active">Dashboard</a>
+   <header class="site-header">
+    <a class="brand" href="index.html">Riyadh Inspection Directory</a>
+
+    <nav aria-label="Admin navigation">
+        <a href="admin-panel.php">Dashboard</a>
         <a href="add-center.php">Add Item</a>
         <a href="edit-center.php">Edit Item</a>
         <a href="delete-center.php">Delete Item</a>
         <a href="admin-logout.php">Logout</a>
     </nav>
+</header>
 
     <main class="admin-content">
 
@@ -73,6 +77,8 @@ $centers = $pdo->query(
         
 
     </main>
-
+<footer>
+        <p>IT1390 University Project — Riyadh Inspection Directory</p>
+    </footer>
 </body>
 </html>

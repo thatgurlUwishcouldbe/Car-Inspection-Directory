@@ -697,3 +697,49 @@ body.details-page .site-header {
         linear-gradient(rgba(8, 13, 23, 0.75), rgba(8, 13, 23, 0.85)),
         url("background.jpg") center / cover scroll no-repeat;
 }
+/* Admin Dashboard Footer Layout */
+
+body.admin-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-page .admin-content {
+    flex: 1;
+}
+
+.admin-page footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 24px 7%;
+    border-top: 1px solid var(--line);
+    background: rgba(8, 13, 23, 0.82);
+    color: var(--muted);
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+/* Remove blue background from Admin Navigation */
+
+.admin-page .admin-nav {
+    background: transparent;
+    border-bottom: none;
+    justify-content: flex-end;
+}
+
+.admin-page .admin-nav a {
+    padding: 0;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.admin-page .admin-nav a:hover,
+.admin-page .admin-nav a.active {
+    background: transparent;
+    color: var(--blue-light);
+}

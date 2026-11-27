@@ -112,5 +112,7 @@ $categories = $pdo->query("SELECT * FROM categories")->fetchAll();
 
     <a href="admin-panel.php" class="button">Back to Dashboard</a>
 </main>
+ <p>IT1390 University Project — Riyadh Inspection Directory</p>
+            </footer>
 </body>
 </html>
