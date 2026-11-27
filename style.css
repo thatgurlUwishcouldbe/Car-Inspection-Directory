@@ -766,3 +766,9 @@ body.admin-page {
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
+
+.admin-page .site-header {
+    background: transparent !important;
+    box-shadow: none;
+    border-bottom: none;
+}
