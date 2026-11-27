@@ -68,29 +68,6 @@ if (!$center) {
     exit('Inspection center not found.');
 }
 
-$displayNames = [
-    1 => 'Al Munsiyah Northeast',
-    2 => 'Dirab South',
-    3 => 'Al Qirawan North South',
-    4 => 'Central Al Manar',
-    5 => 'Al Masane Southwest',
-    6 => 'Airport North',
-];
-
-if (isset($displayNames[$itemId])) {
-    $center['name'] = $displayNames[$itemId];
-}
-
-$reviewsStatement = $pdo->prepare(
-    'SELECT name, body, rating
-     FROM reviews
-     WHERE item_id = ?
-     ORDER BY id DESC'
-);
-
-$reviewsStatement->execute([$itemId]);
-$reviews = $reviewsStatement->fetchAll();
-
 $centerDisplayInfo = [
     1 => 'Sunday–Saturday: 7:00 AM–11:00 PM',
     2 => 'Sunday–Thursday and Saturday: 7:00 AM–11:00 PM; Friday: Closed',
@@ -102,6 +79,17 @@ $centerDisplayInfo = [
 
 $workingHours = $centerDisplayInfo[$itemId] ?? 'Hours not listed';
 $displayRating = number_format((float)$center['overall_rating'], 1);
+$phone = trim((string)($center['phone'] ?? ''));
+
+$reviewsStatement = $pdo->prepare(
+    'SELECT name, body, rating
+     FROM reviews
+     WHERE item_id = ?
+     ORDER BY id DESC'
+);
+
+$reviewsStatement->execute([$itemId]);
+$reviews = $reviewsStatement->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -159,7 +147,7 @@ $displayRating = number_format((float)$center['overall_rating'], 1);
 
                 <p>
                     <strong>Phone:</strong>
-                    <?= e('920014531') ?>
+                    <?= e($phone !== '' ? $phone : 'Not listed') ?>
                 </p>
 
                 <p>

@@ -16,7 +16,8 @@ $sql = "
         COALESCE(ROUND(AVG(reviews.rating), 1), 0) AS overall_rating,
         COUNT(reviews.id) AS review_count
     FROM items
-    LEFT JOIN reviews ON reviews.item_id = items.id
+    LEFT JOIN reviews
+        ON reviews.item_id = items.id
     GROUP BY
         items.id,
         items.name,
@@ -30,22 +31,6 @@ $sql = "
 
 $statement = $pdo->query($sql);
 $items = $statement->fetchAll();
-
-$displayNames = [
-    1 => 'Al Munsiyah Northeast',
-    2 => 'Dirab South',
-    3 => 'Al Qirawan North South',
-    4 => 'Central Al Manar',
-    5 => 'Al Masane Southwest',
-    6 => 'Airport North',
-];
-
-foreach ($items as &$item) {
-    if (isset($displayNames[(int)$item['id']])) {
-        $item['name'] = $displayNames[(int)$item['id']];
-    }
-}
-unset($item);
 
 echo json_encode(
     $items,
