@@ -247,7 +247,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
             <p>Center not found.</p>
         <?php endif; ?>
 
-        <a class="button" href="admin-panel.php">Back to Dashboard</a>
     </main>
 
     <?php if ($success): ?>

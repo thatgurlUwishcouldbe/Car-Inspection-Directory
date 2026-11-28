@@ -36,7 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $values['description'] === '' ||
         $values['city'] === '' ||
         $values['address'] === '' ||
-        $values['logo'] === '' ||
         !$categoryId ||
         $categoryId < 1
     ) {
@@ -52,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $stmt->execute([
                 $values['name'],
-                $values['logo'],
+                $values['logo'] !== '' ? $values['logo'] : null,
                 $values['description'],
                 $categoryId,
                 $values['city'],
@@ -149,13 +148,12 @@ $categories = $pdo->query(
                 value="<?= e($values['phone']) ?>"
             >
 
-            <label for="logo">Center Image Path *</label>
+            <label for="logo">Center Image Path (optional)</label>
             <input
                 type="text"
                 id="logo"
                 name="logo"
                 placeholder="images/center.jpg"
-                required
                 value="<?= e($values['logo']) ?>"
             >
 
@@ -174,7 +172,6 @@ $categories = $pdo->query(
             </select>
 
             <button type="submit" class="button">Add Center</button>
-            <a href="admin-panel.php" class="button">Back to Dashboard</a>
         </form>
     </main>
 

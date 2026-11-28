@@ -102,7 +102,6 @@ $centers = $pdo->query(
             <p>There are no centers to delete.</p>
         <?php endif; ?>
 
-        <a class="button" href="admin-panel.php">Back to Dashboard</a>
     </main>
 
     <footer>
