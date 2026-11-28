@@ -17,35 +17,6 @@ SET @inspection_category_id = (
     LIMIT 1
 );
 
--- Rename existing center records and set the shared phone number.
-UPDATE items
-SET
-    name = CASE name
-        WHEN '001 - Riyadh - Northeast' THEN 'Al Munsiyah Northeast'
-        WHEN '002 - Riyadh - South' THEN 'Dirab South'
-        WHEN 'North Riyadh' THEN 'Al Qirawan North South'
-        WHEN '099 - Central Riyadh' THEN 'Central Al Manar'
-        WHEN '069.1 - East Riyadh' THEN 'Al Masane Southwest'
-        WHEN '084.2 - West Riyadh' THEN 'Airport North'
-        ELSE name
-    END,
-    phone = '920014531'
-WHERE name IN (
-    '001 - Riyadh - Northeast',
-    '002 - Riyadh - South',
-    'North Riyadh',
-    '099 - Central Riyadh',
-    '069.1 - East Riyadh',
-    '084.2 - West Riyadh',
-    'Al Munsiyah Northeast',
-    'Dirab South',
-    'Al Qirawan North South',
-    'Central Al Manar',
-    'Al Masane Southwest',
-    'Airport North'
-);
-
--- Add any centers that do not already exist.
 INSERT INTO items
     (name, logo, description, category_id, city, address, phone)
 SELECT
@@ -99,7 +70,6 @@ WHERE NOT EXISTS (
     WHERE existing.name = center.name
 );
 
--- Add a clearly labeled sample review only when a center has no reviews.
 INSERT INTO reviews (item_id, name, body, rating)
 SELECT
     items.id,
@@ -114,15 +84,13 @@ FROM (
     UNION ALL SELECT 'Al Masane Southwest', 5
     UNION ALL SELECT 'Airport North', 4
 ) AS sample
-JOIN items
-    ON items.name = sample.item_name
+JOIN items ON items.name = sample.item_name
 WHERE NOT EXISTS (
     SELECT 1
     FROM reviews
     WHERE reviews.item_id = items.id
 );
 
--- Add or update the project admin accounts.
 INSERT INTO admins (username, password, email)
 VALUES
     ('Renad', '445003490', 'renad@example.com'),
