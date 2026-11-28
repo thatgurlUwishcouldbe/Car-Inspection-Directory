@@ -52,10 +52,13 @@ $categories = $pdo->query("SELECT * FROM categories")->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="images/inspection-mark.svg">
     <title>Add New Center</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="admin-page">
+    <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Riyadh Inspection Directory home"><img class="brand-mark" src="images/inspection-mark.svg" alt=""></a>
     <nav class="admin-nav">
     <a href="admin-panel.php">Dashboard</a>
     <a href="add-center.php" class="active">Add Item</a>
@@ -63,6 +66,7 @@ $categories = $pdo->query("SELECT * FROM categories")->fetchAll();
     <a href="delete-center.php">Delete Item</a>
     <a href="admin-logout.php">Logout</a>
 </nav>
+</header>
 
 <main class="admin-content">
 

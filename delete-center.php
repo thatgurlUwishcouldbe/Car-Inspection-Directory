@@ -32,12 +32,15 @@ $centers = $pdo->query("SELECT id, name, city FROM items ORDER BY id")->fetchAll
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="images/inspection-mark.svg">
     <title>Delete Center</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="admin-page">
 
+    <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Riyadh Inspection Directory home"><img class="brand-mark" src="images/inspection-mark.svg" alt=""></a>
     <nav class="admin-nav">
         <a href="admin-panel.php">Dashboard</a>
         <a href="add-center.php">Add Item</a>
@@ -45,6 +48,7 @@ $centers = $pdo->query("SELECT id, name, city FROM items ORDER BY id")->fetchAll
         <a href="delete-center.php" class="active">Delete Item</a>
         <a href="admin-logout.php">Logout</a>
     </nav>
+</header>
 
     <main class="admin-content">
 

@@ -39,6 +39,9 @@ a {
 }
 
 .brand {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
     color: var(--text);
     font-size: 1rem;
     font-weight: 800;
@@ -771,4 +774,17 @@ body.admin-page {
     background: transparent !important;
     box-shadow: none;
     border-bottom: none;
+}
+/* Shared icon-only site mark */
+.brand-mark {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+@media (max-width: 650px) {
+    .brand-mark { width: 42px; height: 42px; }
+    .admin-page .site-header { align-items: center; }
+    .admin-page .admin-nav { justify-content: flex-start; }
 }

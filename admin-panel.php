@@ -20,6 +20,7 @@ $centers = $pdo->query(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="images/inspection-mark.svg">
     <title>Admin Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -27,7 +28,7 @@ $centers = $pdo->query(
 <body class="admin-page">
 
    <header class="site-header">
-    <a class="brand" href="index.html">Riyadh Inspection Directory</a>
+    <a class="brand" href="index.html" aria-label="Riyadh Inspection Directory home"><img class="brand-mark" src="images/inspection-mark.svg" alt=""></a>
 
     <nav aria-label="Admin navigation">
         <a href="admin-panel.php">Dashboard</a>

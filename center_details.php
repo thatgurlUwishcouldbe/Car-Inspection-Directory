@@ -97,6 +97,7 @@ $reviews = $reviewsStatement->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="images/inspection-mark.svg">
     <meta name="description" content="Center information and visitor reviews in Riyadh.">
     <title><?= e($center['name']) ?> | Riyadh Inspection Directory</title>
     <link rel="stylesheet" href="style.css">
@@ -104,7 +105,7 @@ $reviews = $reviewsStatement->fetchAll();
 
 <body class="details-page">
     <header class="site-header">
-        <a class="brand" href="index.html">Riyadh Inspection Directory</a>
+        <a class="brand" href="index.html" aria-label="Riyadh Inspection Directory home"><img class="brand-mark" src="images/inspection-mark.svg" alt=""></a>
 
         <nav aria-label="Main navigation">
             <a href="index.html">Home</a>
