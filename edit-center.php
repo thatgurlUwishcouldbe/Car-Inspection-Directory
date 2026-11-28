@@ -134,7 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_center']) && !
 <body class="admin-page">
 
     <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Riyadh Inspection Directory home"><img class="brand-mark" src="images/inspection-mark.svg" alt=""></a>
+    <a class="brand" href="index.html" aria-label="Riyadh Inspection Directory home"><img class="brand-mark" src="images/inspection-mark.svg" alt=""><span class="brand-name">Riyadh Inspection Directory</span></a>
     <nav class="admin-nav">
         <a href="admin-panel.php">Dashboard</a>
         <a href="add-center.php">Add Item</a>

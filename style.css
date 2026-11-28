@@ -41,6 +41,7 @@ a {
 .brand {
     display: inline-flex;
     align-items: center;
+    gap: 12px;
     flex: 0 0 auto;
     color: var(--text);
     font-size: 1rem;
@@ -775,7 +776,7 @@ body.admin-page {
     box-shadow: none;
     border-bottom: none;
 }
-/* Shared icon-only site mark */
+/* Shared site logo and wordmark */
 .brand-mark {
     display: block;
     width: 48px;
@@ -783,8 +784,19 @@ body.admin-page {
     object-fit: contain;
 }
 
+.brand-name {
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
 @media (max-width: 650px) {
     .brand-mark { width: 42px; height: 42px; }
-    .admin-page .site-header { align-items: center; }
+    .brand-name { font-size: 0.78rem; letter-spacing: 1.2px; }
+    
+.admin-page .site-header { align-items: center; }
     .admin-page .admin-nav { justify-content: flex-start; }
 }
