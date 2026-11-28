@@ -813,3 +813,10 @@ footer {
         background-size: cover;
     }
 }
+
+.current-center-image {
+    display: block;
+    max-width: 150px;
+    margin-bottom: 10px;
+}
+
