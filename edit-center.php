@@ -1,11 +1,23 @@
 
+
 <?php
 require_once __DIR__ . '/config.php';
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!isset($_SESSION['admin_id'])) {
+    header("Location: admin-login.php");
+    exit;
+}
+
 $message = '';
+$success = false;
 $selectedCenter = null;
 
 $centers = $pdo->query("SELECT id, name FROM items ORDER BY id")->fetchAll();
+$categories = $pdo->query("SELECT id, name FROM categories")->fetchAll();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_center'])) {
 
@@ -13,18 +25,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_center'])) {
     $name = trim($_POST['name'] ?? '');
     $description = trim($_POST['description'] ?? '');
     $category_id = $_POST['category_id'] ?? '';
-    $city = trim($_POST['city'] ?? '');
     $address = trim($_POST['address'] ?? '');
     $phone = trim($_POST['phone'] ?? '');
 
     try {
+        // Get the current image
+        $stmt = $pdo->prepare("SELECT logo FROM items WHERE id = ?");
+        $stmt->execute([$id]);
+        $currentCenter = $stmt->fetch();
+
+        if (!$currentCenter) {
+            throw new Exception("Center not found.");
+        }
+
+        $logo = $currentCenter['logo'];
+
+        // Upload a new image if selected
+        if (isset($_FILES['logo']) && $_FILES['logo']['error'] !== UPLOAD_ERR_NO_FILE) {
+
+            if ($_FILES['logo']['error'] !== UPLOAD_ERR_OK) {
+                throw new Exception("Image upload failed.");
+            }
+
+            $allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            $fileType = mime_content_type($_FILES['logo']['tmp_name']);
+
+            if (!in_array($fileType, $allowedTypes)) {
+                throw new Exception("Only JPG, PNG, and WEBP images are allowed.");
+            }
+
+            $uploadDirectory = __DIR__ . '/uploads/';
+
+            if (!is_dir($uploadDirectory)) {
+                mkdir($uploadDirectory, 0755, true);
+            }
+
+            $extension = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/webp' => 'webp'
+            ][$fileType];
+
+            $fileName = bin2hex(random_bytes(16)) . '.' . $extension;
+            $uploadPath = $uploadDirectory . $fileName;
+
+            if (!move_uploaded_file($_FILES['logo']['tmp_name'], $uploadPath)) {
+                throw new Exception("Could not save the uploaded image.");
+            }
+
+            $logo = 'uploads/' . $fileName;
+        }
+
         $sql = "UPDATE items
                 SET name = :name,
                     description = :description,
                     category_id = :category_id,
-                    city = :city,
                     address = :address,
-                    phone = :phone
+                    phone = :phone,
+                    logo = :logo
                 WHERE id = :id";
 
         $stmt = $pdo->prepare($sql);
@@ -33,34 +91,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_center'])) {
             ':name' => $name,
             ':description' => $description,
             ':category_id' => $category_id,
-            ':city' => $city,
             ':address' => $address,
             ':phone' => $phone,
+            ':logo' => $logo,
             ':id' => $id
         ]);
 
-        $message = "Center updated successfully!";
+        $success = true;
 
-        $selectedCenter = $pdo->prepare("SELECT * FROM items WHERE id = ?");
-        $selectedCenter->execute([$id]);
-        $selectedCenter = $selectedCenter->fetch();
+    } catch (Exception $error) {
+        $message = $error->getMessage();
 
     } catch (PDOException $error) {
         $message = "Error updating center.";
     }
 }
 
-if (isset($_GET['id'])) {
+if (!$success && isset($_GET['id'])) {
     $stmt = $pdo->prepare("SELECT * FROM items WHERE id = ?");
     $stmt->execute([$_GET['id']]);
     $selectedCenter = $stmt->fetch();
 }
 
-$categories = $pdo->query("SELECT id, name FROM categories")->fetchAll();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_center']) && !$success) {
+    $stmt = $pdo->prepare("SELECT * FROM items WHERE id = ?");
+    $stmt->execute([$_POST['id']]);
+    $selectedCenter = $stmt->fetch();
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -88,6 +150,7 @@ $categories = $pdo->query("SELECT id, name FROM categories")->fetchAll();
         <?php endif; ?>
 
         <form class="admin-form" method="GET" action="edit-center.php">
+
             <label for="center_id">Select Center:</label>
 
             <select name="id" id="center_id" required>
@@ -99,14 +162,16 @@ $categories = $pdo->query("SELECT id, name FROM categories")->fetchAll();
                         <?= htmlspecialchars($center['name']) ?>
                     </option>
                 <?php endforeach; ?>
+
             </select>
 
             <button class="button" type="submit">Select Center</button>
+
         </form>
 
         <?php if ($selectedCenter): ?>
 
-            <form class="admin-form" method="POST" action="edit-center.php">
+            <form class="admin-form" method="POST" action="edit-center.php" enctype="multipart/form-data">
 
                 <input type="hidden" name="id"
                     value="<?= htmlspecialchars((string)$selectedCenter['id']) ?>">
@@ -128,10 +193,6 @@ $categories = $pdo->query("SELECT id, name FROM categories")->fetchAll();
                     <?php endforeach; ?>
                 </select>
 
-                <label for="city">City:</label>
-                <input type="text" id="city" name="city"
-                    value="<?= htmlspecialchars($selectedCenter['city']) ?>" required>
-
                 <label for="address">Address:</label>
                 <input type="text" id="address" name="address"
                     value="<?= htmlspecialchars($selectedCenter['address'] ?? '') ?>">
@@ -139,6 +200,18 @@ $categories = $pdo->query("SELECT id, name FROM categories")->fetchAll();
                 <label for="phone">Phone:</label>
                 <input type="text" id="phone" name="phone"
                     value="<?= htmlspecialchars($selectedCenter['phone'] ?? '') ?>">
+
+                <label for="logo">Center Image:</label>
+
+                <?php if (!empty($selectedCenter['logo'])): ?>
+                    <p>Current Image:</p>
+                    <img src="<?= htmlspecialchars($selectedCenter['logo']) ?>"
+                         alt="Current Center Image"
+                         style="max-width: 150px; display: block; margin-bottom: 10px;">
+                <?php endif; ?>
+
+                <input type="file" id="logo" name="logo"
+                    accept="image/jpeg,image/png,image/webp">
 
                 <button class="button" type="submit" name="update_center">
                     Save Changes
@@ -151,6 +224,13 @@ $categories = $pdo->query("SELECT id, name FROM categories")->fetchAll();
         <?php endif; ?>
 
     </main>
+
+    <?php if ($success): ?>
+        <script>
+            alert("Center updated successfully!");
+            window.location.href = "admin-panel.php";
+        </script>
+    <?php endif; ?>
 
 </body>
 </html>
