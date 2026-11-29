@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_center'])) {
 
 $centers = $pdo->query(
     'SELECT id, name, city FROM items ORDER BY id'
-)->fetchAll();
+)->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -54,6 +54,7 @@ $centers = $pdo->query(
 </head>
 
 <body class="admin-page">
+
     <header class="site-header">
         <a class="brand" href="index.html" aria-label="Riyadh Inspection Directory home">
             <img class="brand-mark" src="images/inspection-mark.svg" alt="">
@@ -70,6 +71,7 @@ $centers = $pdo->query(
     </header>
 
     <main class="admin-content">
+
         <h1>Delete Inspection Center</h1>
         <p>Select the center you want to delete.</p>
 
@@ -78,12 +80,14 @@ $centers = $pdo->query(
         <?php endif; ?>
 
         <?php if ($centers): ?>
+
             <form
                 class="admin-form"
                 method="post"
                 action="delete-center.php"
                 onsubmit="return confirm('Are you sure you want to delete this center?');"
             >
+
                 <label for="id">Select Center:</label>
 
                 <select name="id" id="id" required>
@@ -94,14 +98,19 @@ $centers = $pdo->query(
                             <?= e($center['name']) ?> — <?= e($center['city']) ?>
                         </option>
                     <?php endforeach; ?>
+
                 </select>
 
                 <button class="button" type="submit" name="delete_center">
                     Delete Center
                 </button>
+
             </form>
+
         <?php else: ?>
+
             <p>There are no centers to delete.</p>
+
         <?php endif; ?>
 
     </main>
@@ -111,10 +120,10 @@ $centers = $pdo->query(
     </footer>
 
     <?php if ($success): ?>
-    <script>
-        alert("Center deleted successfully!");
-        window.location.href = "admin-panel.php";
-    </script>
+        <script>
+            alert("Center deleted successfully!");
+            window.location.href = "admin-panel.php";
+        </script>
     <?php endif; ?>
 
 </body>
