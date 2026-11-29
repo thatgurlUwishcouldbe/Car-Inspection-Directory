@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -14,6 +15,7 @@ function e($value): string
 }
 
 $message = '';
+$success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_center'])) {
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
@@ -26,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_center'])) {
             $stmt->execute([$id]);
 
             if ($stmt->rowCount() > 0) {
-                $message = 'Center deleted successfully.';
+                $success = true;
             } else {
                 $message = 'Center not found.';
             }
@@ -107,5 +109,13 @@ $centers = $pdo->query(
     <footer>
         <p>IT1390 University Project — Riyadh Inspection Directory</p>
     </footer>
+
+    <?php if ($success): ?>
+    <script>
+        alert("Center deleted successfully!");
+        window.location.href = "admin-panel.php";
+    </script>
+    <?php endif; ?>
+
 </body>
 </html>
